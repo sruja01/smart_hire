@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartHire AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>SmartHire - AI Resume Screening</h2>
+
+        <form action="/predict" method="POST">
+            <textarea name="resume" placeholder="Paste resume text here..." required></textarea>
+            <br>
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <h3>Prediction: {{ prediction }}</h3>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
